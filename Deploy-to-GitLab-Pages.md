@@ -4,7 +4,7 @@ If you want to clone this template into GitLab, [GitLab Pages](https://docs.gitl
 It uses a same URL as GitHub Pages, like `https://username.gitlab.io/project-slug`, so it is easy.
 
 ## Prerequisites
-- Create GitLab account
+- Create [GitLab account](https://gitlab.com/users/sign_up)
 - Clone Project
 
 ## Setup GitLab CI/CD
@@ -41,7 +41,7 @@ build:
       prefix: npm
     paths:
       - .cache/
-  script: npm run generate
+  script: BASE_PATH=/$CI_PROJECT_NAME/ npm run generate
 
 lint:
   only:
@@ -69,7 +69,7 @@ pages:
     changes:
       - '*.md'
   script:
-    - npm run generate
+    - BASE_PATH=/$CI_PROJECT_NAME/ npm run generate
     - mv dist public
   artifacts:
     paths:
@@ -78,11 +78,8 @@ pages:
 
 ### Point of View
 - Move and cache global `.npm` folder to use `npm ci`
+- Set `BASE_PATH` before build command
 - Move `/dist` folder to `/public` folder for GitLab Pages
-
-## Change Base Path
-
-Replace `GITHUB_REPOSITORY` to `CI_PROJECT_NAME`
 
 ## Remove GitHub Actions workflow (optional)
 
