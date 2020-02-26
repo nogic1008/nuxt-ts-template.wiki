@@ -83,4 +83,4 @@ pages:
 
 ## Remove GitHub Actions workflow (optional)
 
-Remove `/.github` folder.
+Remove `/.github` and `/.dependabot` folder.
