@@ -8,9 +8,7 @@ Fix [Build step](https://github.com/nogic1008/nuxt-ts-template/blob/master/.gith
 
 ```yaml
     - name: Build
-      run: npm run generate
-      env:
-        BASE_PATH: "/app/"
+      run: BASE_PATH=/app/ npm run generate
 ```
 
 or remove `BASE_PATH` if you use `/` path
